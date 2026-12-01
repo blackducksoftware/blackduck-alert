@@ -30,6 +30,8 @@ ext {
     // Remove this override and its forces after upgrading to Spring Boot 4.1.1+,
     // once its BOM manages HttpCore 5.4.4 or newer.
     httpcore5Version = '5.4.4'
+    // Remove this override once upgrading to Spring Boot 4.1.1+, and it brings in same/newer version
+    postgresqlDriverVersion = '42.7.15'
 
     userID = 'id -u'.execute().text.trim()
     groupID = 'id -g'.execute().text.trim()
@@ -162,6 +164,7 @@ allprojects {
                 force "io.micrometer:micrometer-core:${micrometerCoreVersion}"
                 force "org.apache.httpcomponents.core5:httpcore5:${httpcore5Version}"
                 force "org.apache.httpcomponents.core5:httpcore5-h2:${httpcore5Version}"
+                force "org.postgresql:postgresql:${postgresqlDriverVersion}"
             }
         }
     }
