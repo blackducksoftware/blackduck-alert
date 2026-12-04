@@ -1,6 +1,6 @@
 {
     "name": "blackduck-alert",
-    "version": "9.0.1-SIGQA2",
+    "version": "9.0.1",
     "description": "Alert UI",
     "keywords": [
         "blackduck",
