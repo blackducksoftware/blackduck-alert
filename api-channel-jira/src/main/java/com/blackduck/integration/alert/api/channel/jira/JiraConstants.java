@@ -12,9 +12,10 @@ import com.blackduck.integration.alert.api.channel.jira.distribution.search.Jira
 public final class JiraConstants {
     public static final String DEFAULT_ISSUE_TYPE = "Task";
     // This String must always match the String found in the atlassian-connect.json file under key.
+    // With migration to Forge app, the same key is used in the Forge manifest.yml file under app.connect.key.
     public static final String JIRA_APP_KEY = "com.blackduck.integration.alert";
     public static final String JIRA_ALERT_APP_NAME = "Alert Issue Property Indexer";
-    // This String must always match the String found in the atlassian-connect.json file under modules.jiraEntityProperties.key.
+    // This String must always match the propertyKey in the Forge manifest (and the former atlassian-connect.json).
     public static final String JIRA_ISSUE_PROPERTY_KEY = "com-blackduck-integration-alert";
     // This String is used to support backwards compatability prior to rebranding in 8.0.0.
     public static final String JIRA_ISSUE_PROPERTY_OLD_KEY = "com-synopsys-integration-alert";

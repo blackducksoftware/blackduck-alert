@@ -7,7 +7,6 @@ import * as FieldModelUtilities from 'common/util/fieldModelUtilities';
 import * as HttpErrorUtilities from 'common/util/httpErrorUtilities';
 import PasswordInput from 'common/component/input/PasswordInput';
 import CheckboxInput from 'common/component/input/CheckboxInput';
-import EndpointButtonField from 'common/component/input/field/EndpointButtonField';
 import { CONTEXT_TYPE } from 'common/util/descriptorUtilities';
 import * as GlobalRequestHelper from 'common/configuration/global/GlobalRequestHelper';
 import NumberInput from 'common/component/input/NumberInput';
@@ -126,28 +125,6 @@ const JiraCloudGlobalConfiguration = ({
                         isChecked={FieldModelUtilities.getFieldModelBooleanValue(formData, JIRA_CLOUD_GLOBAL_FIELD_KEYS.disablePluginCheck)}
                         errorName={FieldModelUtilities.createFieldModelErrorKey(JIRA_CLOUD_GLOBAL_FIELD_KEYS.disablePluginCheck)}
                         errorValue={errors.fieldErrors[JIRA_CLOUD_GLOBAL_FIELD_KEYS.disablePluginCheck]}
-                    />
-                    <EndpointButtonField
-                        id={JIRA_CLOUD_GLOBAL_FIELD_KEYS.configurePlugin}
-                        name={JIRA_CLOUD_GLOBAL_FIELD_KEYS.configurePlugin}
-                        buttonLabel="Install Plugin Remotely"
-                        label="Configure Jira Cloud plugin"
-                        fieldDescription="Installs a required plugin on the Jira Cloud server."
-                        endpoint="/api/function"
-                        fieldKey={JIRA_CLOUD_GLOBAL_FIELD_KEYS.configurePlugin}
-                        requiredRelatedFields={[
-                            JIRA_CLOUD_GLOBAL_FIELD_KEYS.url,
-                            JIRA_CLOUD_GLOBAL_FIELD_KEYS.emailAddress,
-                            JIRA_CLOUD_GLOBAL_FIELD_KEYS.accessToken,
-                            JIRA_CLOUD_GLOBAL_FIELD_KEYS.timeout
-                        ]}
-                        csrfToken={csrfToken}
-                        currentConfig={formData}
-                        successBox={false}
-                        readOnly={readOnly || !canTest}
-                        onChange={FieldModelUtilities.handleChange(formData, setFormData)}
-                        errorName={FieldModelUtilities.createFieldModelErrorKey(JIRA_CLOUD_GLOBAL_FIELD_KEYS.configurePlugin)}
-                        errorValue={errors.fieldErrors[JIRA_CLOUD_GLOBAL_FIELD_KEYS.configurePlugin]}
                     />
                 </CommonGlobalConfigurationForm>
             </FormCard>

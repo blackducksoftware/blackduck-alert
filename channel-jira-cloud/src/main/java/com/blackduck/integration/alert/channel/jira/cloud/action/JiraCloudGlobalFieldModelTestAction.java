@@ -25,7 +25,7 @@ import com.blackduck.integration.jira.common.cloud.service.JiraCloudServiceFacto
 import com.blackduck.integration.jira.common.cloud.service.MyPermissionsService;
 import com.blackduck.integration.jira.common.model.response.MultiPermissionResponseModel;
 import com.blackduck.integration.jira.common.model.response.PermissionModel;
-import com.blackduck.integration.jira.common.rest.service.PluginManagerService;
+import com.blackduck.integration.rest.exception.IntegrationRestException;
 import com.google.gson.Gson;
 
 @Component
@@ -51,8 +51,22 @@ public class JiraCloudGlobalFieldModelTestAction extends JiraGlobalFieldModelTes
     protected boolean isAppMissing(FieldUtility fieldUtility) throws IntegrationException {
         JiraCloudProperties jiraProperties = jiraCloudPropertiesFactory.createJiraProperties(fieldUtility);
         JiraCloudServiceFactory jiraCloudServiceFactory = jiraProperties.createJiraServicesCloudFactory(logger, gson);
-        PluginManagerService jiraAppService = jiraCloudServiceFactory.createPluginManagerService();
-        return !jiraAppService.isAppInstalled(JiraConstants.JIRA_APP_KEY);
+        // Forge apps are not registered in UPM (/rest/plugins/1.0/), so isAppInstalled() always returns false for them.
+        // Instead, verify the jira:entityProperty module is active by running a JQL query that uses the indexed property.
+        // Jira returns 400 "unknown field" if the entity property module is not registered.
+        IssueSearchService issueSearchService = jiraCloudServiceFactory.createIssueSearchService();
+        try {
+            String propertyJql = String.format("issue.property[%s].provider IS NOT EMPTY OR issue.property[%s].provider IS EMPTY",
+                JiraConstants.JIRA_ISSUE_PROPERTY_KEY, JiraConstants.JIRA_ISSUE_PROPERTY_KEY);
+            issueSearchService.queryForIssuePage(propertyJql, null, 1);
+            return false;
+        } catch (IntegrationRestException e) {
+            if (400 == e.getHttpStatusCode()) {
+                logger.debug("Jira returned 400 for entity property JQL — '{}' Forge app entity property module not registered.", JiraConstants.JIRA_ALERT_APP_NAME);
+                return true;
+            }
+            throw e;
+        }
     }
 
     @Override
