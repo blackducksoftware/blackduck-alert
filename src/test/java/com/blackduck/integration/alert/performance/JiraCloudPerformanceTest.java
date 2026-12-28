@@ -7,7 +7,6 @@
  */
 package com.blackduck.integration.alert.performance;
 
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
@@ -28,8 +27,6 @@ import com.blackduck.integration.alert.Application;
 import com.blackduck.integration.alert.api.descriptor.BlackDuckProviderKey;
 import com.blackduck.integration.alert.api.descriptor.JiraCloudChannelKey;
 import com.blackduck.integration.alert.channel.jira.cloud.descriptor.JiraCloudDescriptor;
-import com.blackduck.integration.alert.channel.jira.cloud.web.JiraCloudCustomFunctionAction;
-import com.blackduck.integration.alert.common.action.ActionResponse;
 import com.blackduck.integration.alert.common.descriptor.ChannelDescriptor;
 import com.blackduck.integration.alert.common.enumeration.ConfigContextEnum;
 import com.blackduck.integration.alert.common.enumeration.FrequencyType;
@@ -59,8 +56,6 @@ public class JiraCloudPerformanceTest {
 
     @Autowired
     private WebApplicationContext webApplicationContext;
-    @Autowired
-    private JiraCloudCustomFunctionAction jiraCloudCustomFunctionAction;
 
     private final Gson gson = IntegrationPerformanceTestRunnerLegacy.createGson();
     private final DateTimeFormatter dateTimeFormatter = IntegrationPerformanceTestRunnerLegacy.createDateTimeFormatter();
@@ -70,12 +65,6 @@ public class JiraCloudPerformanceTest {
     public void jiraCloudJobTest() throws Exception {
         TestProperties testProperties = new TestProperties();
         FieldModel globalConfig = createGlobalConfig(testProperties);
-
-        // Install plugin
-        ActionResponse<String> actionResponse = jiraCloudCustomFunctionAction.createActionResponse(globalConfig, null);
-        if (actionResponse.isError()) {
-            fail("Unable to install the Alert plugin for Jira Cloud. Exiting test...");
-        }
 
         Map<String, FieldValueModel> channelFieldsMap = createChannelFieldsMap(testProperties);
 
