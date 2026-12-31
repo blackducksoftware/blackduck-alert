@@ -85,6 +85,6 @@
         "webpack-merge": "^4.2.2",
         "webpack-sources": "^1.4.3",
         "whatwg-fetch": "^3.4.0",
-        "ws": "^8.21.0"
+        "ws": "^8.23.4"
     }
 }
